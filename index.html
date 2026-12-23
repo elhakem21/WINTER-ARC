@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="قوس الشتاء — برنامج تدريب منزلي لمدة ١٠٠ يوم للقوة وبناء العضلات ومهارات الكالستينكس.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>قوس الشتاء — ١٠٠ يوم</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="قوس الشتاء">
+        <span class="mark">قش<span>·</span></span>
+        <span class="wordmark-text">قوس الشتاء<small>الانضباط / القوة / التحكم</small></span>
+      </a>
+      <button id="installBtn" class="install-btn" hidden>تثبيت التطبيق</button>
+    </header>
+
+    <main id="main">
+      <section class="hero panel">
+        <div class="eyebrow"><span class="live-dot"></span> نظام التدريب الشخصي</div>
+        <div class="hero-title-row">
+          <div>
+            <p class="kicker">رحلتك القادمة تبدأ الآن</p>
+            <h1>ابنِ القوة.<br><em>امتلك التحكم.</em></h1>
+          </div>
+          <div class="hero-stamp"><b>١٠٠</b><span>يوم<br>من التحدي</span></div>
+        </div>
+        <div class="hero-bottom">
+          <div><span class="muted-label">اليوم الحالي</span><strong id="heroDay">٠١ / ١٠٠</strong></div>
+          <div class="progress-track"><span id="heroProgress"></span></div>
+          <div><span class="muted-label">الإنجاز</span><strong id="heroPercent">٠٪</strong></div>
+        </div>
+      </section>
+
+      <section class="taunt-panel panel">
+        <div class="taunt-label"><span class="red-dot"></span> رسالة النظام إليك</div>
+        <p id="tauntText">هل جئت لتتغير، أم لتجمع أعذاراً جديدة؟</p>
+        <span class="taunt-sign">— قوس الشتاء</span>
+      </section>
+
+      <section class="section-heading">
+        <div><span class="eyebrow">حصة اليوم</span><h2 id="todayTitle">جلسة اليوم</h2></div>
+        <span id="todayTag" class="tag">قوة أ</span>
+      </section>
+      <section id="todayCard" class="session-card panel"></section>
+
+      <section class="quick-grid">
+        <article class="stat-card panel"><span class="stat-icon">↗</span><span class="muted-label">أيام مكتملة</span><strong id="completedCount">٠</strong><small>من ١٠٠ يوم</small></article>
+        <article class="stat-card panel"><span class="stat-icon">◎</span><span class="muted-label">سلسلة الالتزام</span><strong id="streakCount">٠</strong><small>أيام متتالية</small></article>
+        <article class="stat-card panel"><span class="stat-icon">◷</span><span class="muted-label">المتبقي</span><strong id="remainingCount">١٠٠</strong><small>يوماً في البرنامج</small></article>
+      </section>
+
+      <section class="section-heading">
+        <div><span class="eyebrow">المنهج</span><h2>قواعد التنفيذ</h2></div>
+      </section>
+      <section class="rules panel">
+        <div><b>٠١</b><p><strong>الجودة قبل العدد</strong><span>توقف عندما تبدأ التقنية في الانهيار.</span></p></div>
+        <div><b>٠٢</b><p><strong>التدرج لا العشوائية</strong><span>زد التكرارات تدريجياً، ولا ترفع الحجم والصعوبة معاً.</span></p></div>
+        <div><b>٠٣</b><p><strong>التعافي جزء من التدريب</strong><span>أيام الراحة جزء أساسي من الخطة وليست أياماً ضائعة.</span></p></div>
+      </section>
+    </main>
+
+    <main id="planView" class="view" hidden>
+      <section class="page-head"><span class="eyebrow">خطة المئة يوم</span><h1>خطة التدريب</h1><p>خمس حصص أسبوعياً: ثلاث حصص قوة، وحصتان للمهارات والحركة.</p></section>
+      <div class="phase-strip" id="phaseStrip"></div>
+      <div class="week-card panel">
+        <div class="section-heading compact"><div><span class="eyebrow">التقسيم الأسبوعي</span><h2>التقسيم الأسبوعي</h2></div></div>
+        <div class="week-list" id="weekList"></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">مكتبة التدريب</span><h2>تفاصيل الحصص</h2></div></div>
+      <div id="workoutLibrary" class="workout-library"></div>
+    </main>
+
+    <main id="progressView" class="view" hidden>
+      <section class="page-head"><span class="eyebrow">قِس ما يستحق القياس</span><h1>سجل التقدم</h1><p>قِس التقدم في الأداء والقياسات، لا بالميزان وحده.</p></section>
+      <section class="panel progress-panel">
+        <div class="section-heading compact"><div><span class="eyebrow">حالة البرنامج</span><h2>إنجاز البرنامج</h2></div><strong id="progressBig">٠٪</strong></div>
+        <div class="large-track"><span id="progressBar"></span></div>
+        <div class="progress-meta"><span id="progressDone">٠ يوم مكتمل</span><span>١٠٠ يوم</span></div>
+      </section>
+      <section class="section-heading"><div><span class="eyebrow">الرتبة والإنجازات</span><h2>رتبتك وإنجازاتك</h2></div></section>
+      <section class="panel rank-panel"><div class="rank-head"><div><span class="muted-label">رتبتك الحالية</span><strong id="rankName">المبتدئ</strong></div><div class="rank-emblem">♛</div></div><div class="large-track"><span id="rankBar"></span></div><div class="rank-note" id="rankNote">كل يوم مكتمل يقرّبك من الرتبة التالية.</div><div class="milestones" id="milestones"></div></section>
+      <section class="section-heading"><div><span class="eyebrow">الجسم والأداء</span><h2>القياسات الدورية</h2></div></section>
+      <form id="measurementForm" class="panel measurement-form">
+        <label>تاريخ القياس<input type="date" id="measureDate" required></label>
+        <div class="form-grid">
+          <label>الوزن (كجم)<input type="number" step="0.1" min="0" id="weight" placeholder="مثال: 69"></label>
+          <label>محيط الخصر (سم)<input type="number" step="0.1" min="0" id="waist" placeholder="—"></label>
+          <label>محيط الذراع (سم)<input type="number" step="0.1" min="0" id="arm" placeholder="—"></label>
+          <label>أقصى ضغط صحيح<input type="number" step="1" min="0" id="pushups" placeholder="—"></label>
+          <label>العقلة الصحيحة<input type="number" step="1" min="0" id="pullups" placeholder="—"></label>
+          <label>البلانك (ثانية)<input type="number" step="1" min="0" id="plank" placeholder="—"></label>
+        </div>
+        <button class="primary-btn" type="submit">حفظ القياسات</button>
+      </form>
+      <div id="measurementList" class="measurement-list"></div>
+    </main>
+
+    <main id="settingsView" class="view" hidden>
+      <section class="page-head"><span class="eyebrow">إعدادات البرنامج</span><h1>الإعدادات</h1><p>بياناتك محفوظة على هذا الجهاز ويمكنك استخدامها دون اتصال بعد تحميل التطبيق أول مرة.</p></section>
+      <section class="panel settings-card">
+        <label>تاريخ بداية البرنامج<input type="date" id="startDate"></label>
+        <button id="saveStart" class="primary-btn">حفظ تاريخ البداية</button>
+        <div class="setting-row"><div><strong>حالة الاتصال</strong><span id="networkStatus">جارٍ التحقق…</span></div><span class="status-pill" id="networkPill">—</span></div>
+        <div class="setting-row"><div><strong>التخزين</strong><span>تُحفظ سجلاتك محلياً على هذا الجهاز.</span></div><span class="status-pill">محلي</span></div>
+        <button id="exportBtn" class="secondary-btn">تصدير نسخة احتياطية</button>
+        <label class="import-label">استعادة نسخة احتياطية<input id="importFile" type="file" accept="application/json"></label>
+      </section>
+      <section class="panel safety-card"><span class="eyebrow">تنبيه السلامة</span><h2>التدريب الذكي أولاً</h2><p>لا تستخدم أي عارضة أو بروز منزلي للعقلة أو التعلق قبل التأكد من تثبيته وتحمله للحمل الديناميكي بواسطة شخص مؤهل. إذا لم يكن آمناً، تخطَّ تمارين التعلق والعقلة حتى يتوفر موضع معتمد.</p><p>توقف عن التدريب عند الدوار أو الرجفة أو الألم غير المعتاد. لا تتمرن وأنت جائع بشدة أو مرهق.</p></section>
+      <div class="app-version">قوس الشتاء · الإصدار ٣.٠ · جاهز للعمل دون اتصال</div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>الرئيسية</small></button>
+      <button class="nav-item" data-view="plan"><span>▤</span><small>الخطة</small></button>
+      <button class="nav-item" data-view="progress"><span>◫</span><small>التقدم</small></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span><small>الإعدادات</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
